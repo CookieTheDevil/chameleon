@@ -1,12 +1,9 @@
-const APP_BASE =
-    window.location.pathname === "/projects/chameleon" ||
-    window.location.pathname.startsWith("/projects/chameleon/")
-        ? "/projects/chameleon"
-        : "";
+const BACKEND_URL =
+    window.location.hostname === "localhost"
+        ? "http://localhost:3000"
+        : "https://chameleon-2g0o.onrender.com";
 
-const socket = io({
-    path: `${APP_BASE}/socket.io`
-});
+const socket = io(BACKEND_URL);
 
 const hostForm = document.querySelector("#host-form");
 const joinForm = document.querySelector("#join-form");

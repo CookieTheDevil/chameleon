@@ -3,10 +3,19 @@ const fs = require("fs");
 const http = require("http"); 
 const express = require("express"); 
 const { Server } = require("socket.io"); 
+const cors = require("cors");
 
 const app = express(); 
 const server = http.createServer(app); 
-const io = new Server(server); 
+const io = new Server(server, {
+    cors: {
+        origin: [
+            "https://sandrakubosch.no",
+            "http://localhost:3000"
+        ],
+        methods: ["GET", "POST"]
+    }
+}); 
 
 const PORT = process.env.PORT || 3000;
 
@@ -168,6 +177,13 @@ try {
 const validCategoryIds = new Set(
     categories.map(category => category.id)
 );
+
+app.use(cors({
+    origin: [
+        "https://sandrakubosch.no",
+        "http://localhost:3000"
+    ]
+}));
 
 app.get("/api/categories", (request, response) => {
     const publicCategories = categories.map(category => ({
